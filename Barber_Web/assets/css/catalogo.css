@@ -1,0 +1,90 @@
+/* Estilos exclusivos del catálogo Barber Web */
+.catalog-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(8,13,16,.94), rgba(8,13,16,.38)),
+        url('../images/fade-bajo.jpg') center 38% / cover;
+    color: #fff;
+    padding: 5.2rem 0;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+}
+
+.catalog-hero h1 {
+    font-weight: 850;
+    letter-spacing: -.04em;
+}
+
+.catalog-hero p {
+    max-width: 650px;
+    color: #eee;
+}
+
+.catalog-toolbar {
+    background: #fff;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 28px #0000000a;
+}
+
+/* Tarjetas de estilos: sin animaciones */
+#styles-grid .style-card {
+    background: #101719;
+    color: #fff;
+    border: 1px solid #293437;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px #0002;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+#styles-grid .style-card .card-body {
+    padding: 1rem 1.1rem;
+}
+
+#styles-grid .style-card .text-secondary {
+    color: #c5c9c7 !important;
+}
+
+/* Imágenes de los estilos: sin zoom ni parpadeo */
+#styles-grid .style-card .style-img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.catalog-price {
+    color: #e8bd79;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.filter-chip {
+    background: #fff;
+}
+
+.filter-chip.active {
+    background: #d9ad6b !important;
+    border-color: #d9ad6b !important;
+    color: #171717 !important;
+}
+
+@media (max-width: 767px) {
+    .catalog-hero {
+        padding: 3.5rem 0;
+        min-height: 240px;
+    }
+}

@@ -1,0 +1,332 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Título de la página -->
+    <title>Servicios y estilos | Barber Web</title>
+
+    <!-- Bootstrap: estilos y componentes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Iconos de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Hojas de estilo propias del proyecto -->
+    <link href="../../assets/css/styles.css" rel="stylesheet">
+    <link href="../../assets/css/catalogo.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Contenedor donde se carga el encabezado -->
+    <div id="header-container"></div>
+
+    <!-- Contenido principal de la página -->
+    <main class="page-main">
+
+        <!-- Encabezado visual del catálogo -->
+        <section class="page-heading catalog-hero">
+            <div class="container">
+
+                <span class="eyebrow">Encuentra tu look</span>
+
+                <h1 class="display-5 mt-2">
+                    Servicios y estilos
+                </h1>
+
+                <p class="mb-0">
+                    Inspírate con diferentes cortes y solicita el que te guste para tu próxima visita.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Sección principal de búsqueda y estilos -->
+        <section class="section-space">
+            <div class="container">
+
+                <!-- Buscador y filtros por categoría -->
+                <div class="row g-3 align-items-center mb-4">
+
+                    <!-- Campo para buscar estilos -->
+                    <div class="col-lg-5">
+
+                        <label class="form-label fw-bold" for="style-search">
+                            Buscar un estilo
+                        </label>
+
+                        <input
+                            id="style-search"
+                            class="form-control"
+                            placeholder="Ej. fade, clásico, crew cut"
+                        >
+
+                    </div>
+
+                    <!-- Botones para filtrar estilos -->
+                    <div class="col-lg-7">
+
+                        <div
+                            class="d-flex flex-wrap gap-2 pt-lg-4"
+                            id="style-filters"
+                        >
+
+                            <button
+                                class="btn btn-outline-dark filter-chip active"
+                                data-category="Todos"
+                            >
+                                Todos
+                            </button>
+
+                            <button
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Degradados"
+                            >
+                                Degradados
+                            </button>
+
+                            <button
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Cortes cortos"
+                            >
+                                Cortes cortos
+                            </button>
+
+                            <button
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Clásicos"
+                            >
+                                Clásicos
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Información y cantidad de estilos -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                    <span class="small text-secondary">
+                        Estilos de referencia para inspirar tu próximo corte
+                    </span>
+
+                    <span class="badge text-bg-light border" id="styles-count">
+                        6 estilos de demostración
+                    </span>
+
+                </div>
+
+                <!-- Contenedor donde JavaScript genera las tarjetas de estilos -->
+                <div
+                    id="styles-grid"
+                    class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"
+                ></div>
+
+                <!-- Aviso sobre las imágenes de referencia -->
+                <div class="info-strip mt-5">
+
+                    <i class="bi bi-info-circle me-2"></i>
+
+                    Las imágenes son referencias visuales. El resultado final puede variar según tu tipo de cabello y la recomendación del barbero.
+
+                </div>
+
+                <!-- Sección de servicios y precios -->
+                <section class="mt-5">
+
+                    <h2 class="section-title h3 mb-4">
+                        Servicios y precios de referencia
+                    </h2>
+
+                    <div class="row g-3">
+
+                        <!-- Servicio: Corte clásico -->
+                        <div class="col-md-6 col-lg-3">
+                            <article class="service-card">
+
+                                <h3 class="h6 fw-bold">
+                                    Corte clásico
+                                </h3>
+
+                                <p class="small text-secondary">
+                                    Corte tradicional para caballero.
+                                </p>
+
+                                <div class="service-price">
+                                    $18.000
+                                </div>
+
+                                <small class="text-secondary">
+                                    30 minutos aprox.
+                                </small>
+
+                            </article>
+                        </div>
+
+                        <!-- Servicio: Fade -->
+                        <div class="col-md-6 col-lg-3">
+                            <article class="service-card">
+
+                                <h3 class="h6 fw-bold">
+                                    Fade
+                                </h3>
+
+                                <p class="small text-secondary">
+                                    Degradado con acabado definido.
+                                </p>
+
+                                <div class="service-price">
+                                    $25.000
+                                </div>
+
+                                <small class="text-secondary">
+                                    40 minutos aprox.
+                                </small>
+
+                            </article>
+                        </div>
+
+                        <!-- Servicio: Arreglo de barba -->
+                        <div class="col-md-6 col-lg-3">
+                            <article class="service-card">
+
+                                <h3 class="h6 fw-bold">
+                                    Arreglo de barba
+                                </h3>
+
+                                <p class="small text-secondary">
+                                    Perfilado y arreglo de barba.
+                                </p>
+
+                                <div class="service-price">
+                                    $12.000
+                                </div>
+
+                                <small class="text-secondary">
+                                    20 minutos aprox.
+                                </small>
+
+                            </article>
+                        </div>
+
+                        <!-- Servicio: Corte y barba -->
+                        <div class="col-md-6 col-lg-3">
+                            <article class="service-card">
+
+                                <h3 class="h6 fw-bold">
+                                    Corte y barba
+                                </h3>
+
+                                <p class="small text-secondary">
+                                    Una opción completa para renovar tu estilo.
+                                </p>
+
+                                <div class="service-price">
+                                    $32.000
+                                </div>
+
+                                <small class="text-secondary">
+                                    50 minutos aprox.
+                                </small>
+
+                            </article>
+                        </div>
+
+                    </div>
+
+                    <!-- Botón para solicitar una cita -->
+                    <div class="text-center mt-4">
+
+                        <a
+                            href="../cliente/detalleclientes.html?reservar=1"
+                            class="btn btn-gold rounded-pill px-4"
+                        >
+                            Solicitar una cita
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+        </section>
+
+        <!-- Ventana modal para mostrar detalles de un estilo -->
+        <div
+            class="modal fade catalog-detail-modal"
+            id="styleDetailModal"
+            tabindex="-1"
+            aria-labelledby="styleDetailTitle"
+            aria-hidden="true"
+        >
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <!-- Encabezado del modal -->
+                    <div class="modal-header">
+
+                        <h2 class="modal-title h5" id="styleDetailTitle">
+                            Detalle del estilo
+                        </h2>
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"
+                        ></button>
+
+                    </div>
+
+                    <!-- Contenido que JavaScript completa dinámicamente -->
+                    <div class="modal-body" id="style-detail-content"></div>
+
+                    <!-- Botones del modal -->
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Cerrar
+                        </button>
+
+                        <a
+                            id="style-detail-book"
+                            class="btn btn-gold"
+                            href="../cliente/detalleclientes.html?reservar=1"
+                        >
+                            Solicitar este estilo
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Contenedor donde se carga el pie de página -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap: funcionalidades JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript general del proyecto -->
+    <script src="../../assets/js/main.js"></script>
+
+    <!-- JavaScript encargado del catálogo y las imágenes de estilos -->
+    <script src="../../assets/js/catalogo.js"></script>
+
+</body>
+</html>

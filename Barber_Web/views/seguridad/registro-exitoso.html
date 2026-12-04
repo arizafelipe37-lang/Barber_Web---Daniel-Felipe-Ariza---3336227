@@ -1,0 +1,161 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Registro exitoso | Barber Web</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080808;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .pagina-bienvenida {
+            position: relative;
+            width: 100%;
+            max-width: 1648px;
+            aspect-ratio: 1648 / 912;
+            overflow: hidden;
+        }
+
+        .imagen-bienvenida {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Mensaje de confirmación del registro */
+        .mensaje-exito {
+            position: absolute;
+            top: 59%;
+            left: 25%;
+            width: 50%;
+            text-align: center;
+            color: #f5ce72;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .mensaje-exito h1 {
+            margin: 0 0 8px;
+            font-size: clamp(15px, 2.2vw, 32px);
+            font-weight: bold;
+        }
+
+        .mensaje-exito p {
+            margin: 0;
+            color: #ffffff;
+            font-size: clamp(10px, 1.3vw, 19px);
+            line-height: 1.5;
+        }
+
+        /* Botón para regresar al inicio */
+        .boton-inicio {
+            position: absolute;
+            left: 39%;
+            top: 73.8%;
+            width: 24.6%;
+            height: 9.5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #f5ce72,
+                #c59635
+            );
+
+            color: #111;
+            text-decoration: none;
+            font-size: clamp(10px, 1.5vw, 23px);
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .boton-inicio:hover {
+            background: #ffe19a;
+            transform: scale(1.04);
+        }
+
+        .boton-inicio:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .pagina-bienvenida {
+                width: 100%;
+            }
+
+            .mensaje-exito {
+                top: 59%;
+                left: 18%;
+                width: 64%;
+            }
+
+            .mensaje-exito h1 {
+                font-size: 13px;
+            }
+
+            .mensaje-exito p {
+                font-size: 9px;
+            }
+
+            .boton-inicio {
+                font-size: 9px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="pagina-bienvenida">
+
+        <!-- Imagen de bienvenida de Barber Web -->
+        <img
+            src="../../assets/images/registro-exitoso.png"
+            alt="Registro exitoso en Barber Web"
+            class="imagen-bienvenida"
+        >
+
+        <!-- Mensaje de confirmación -->
+        <section class="mensaje-exito">
+            <h1>¡Registro realizado correctamente!</h1>
+
+            <p>
+                Tu cuenta de Barber Web ha sido creada.
+                Ya puedes iniciar sesión y disfrutar de nuestros servicios.
+            </p>
+        </section>
+
+        <!-- Botón que lleva al inicio principal -->
+        <a
+            href="../../index.html"
+            class="boton-inicio"
+        >
+            VOLVER AL INICIO
+        </a>
+
+    </main>
+
+</body>
+</html>

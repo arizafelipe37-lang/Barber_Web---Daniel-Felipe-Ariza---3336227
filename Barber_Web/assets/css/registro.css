@@ -1,0 +1,104 @@
+
+/* =====================================================
+   ESTILOS EXCLUSIVOS DE REGISTRO DE USUARIOS
+   BARBER WEB
+   ===================================================== */
+
+
+/* =====================================================
+   SECCIÓN VISUAL DEL REGISTRO
+   ===================================================== */
+
+/* Imagen de fondo de la barbería con degradado oscuro */
+.register-visual {
+    min-height: 690px;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(8, 13, 15, .88),
+            rgba(8, 13, 15, .12)
+        ),
+        url('../images/barberia-interior.jpg') center / cover;
+
+    /* Organiza los elementos mediante Flexbox */
+    display: flex;
+
+    /* Ubica el contenido en la parte inferior */
+    align-items: flex-end;
+
+    /* Establece el color blanco para los textos */
+    color: #fff;
+}
+
+
+/* Espaciado interno del contenido visual */
+.register-visual .visual-copy {
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+
+/* Título principal de la sección visual */
+.register-visual h1 {
+    font-weight: 850;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+
+
+/* Texto descriptivo de la sección visual */
+.register-visual p {
+    color: #eee;
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL DEL FORMULARIO DE REGISTRO
+   ===================================================== */
+
+/* Borde exterior del formulario */
+.register-shell {
+    border: 1px solid #eee5d9;
+}
+
+
+/* =====================================================
+   TÍTULOS Y GRUPOS DEL FORMULARIO
+   ===================================================== */
+
+/* Personalización de los títulos y leyendas */
+.register-group legend,
+.register-group h2 {
+    color: #8b6234;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   BOTÓN DE REGISTRO
+   ===================================================== */
+
+/* Estilos del botón para enviar el formulario */
+.register-submit {
+    width: 100%;
+    padding: .9rem;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================== */
+
+/* Se aplican estos estilos cuando la pantalla
+   tiene un ancho máximo de 767 píxeles */
+@media (max-width: 767px) {
+
+    /* Reduce la altura de la sección visual */
+    .register-visual {
+        min-height: 320px;
+    }
+
+}

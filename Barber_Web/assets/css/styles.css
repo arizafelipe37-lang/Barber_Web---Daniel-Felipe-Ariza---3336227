@@ -1,0 +1,997 @@
+
+/* =========================================================
+   BARBER WEB - HOJA DE ESTILOS PRINCIPAL
+   Diseño general, componentes y adaptación responsive
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES GLOBALES DEL PROYECTO
+   ========================================================= */
+
+/* Colores principales utilizados en toda la aplicación */
+:root {
+    --ink: #171717;
+    --ink-soft: #252525;
+    --gold: #c69b62;
+    --gold-light: #ead7b8;
+    --cream: #f7f1e8;
+    --muted: #a7a29a;
+    --green: #52745c;
+}
+
+
+/* =========================================================
+   2. CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+/* Incluye bordes y rellenos dentro del tamaño de los elementos */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos generales del documento */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f7f4;
+    color: #252525;
+}
+
+/* Elimina el subrayado de los enlaces */
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   3. BARRA SUPERIOR INFORMATIVA
+   ========================================================= */
+
+/* Franja superior con información de la barbería */
+.top-strip {
+    background: var(--gold);
+    color: #191919;
+    font-size: .82rem;
+    letter-spacing: .04em;
+    padding: .48rem 1rem;
+    text-align: center;
+}
+
+
+/* =========================================================
+   4. ENCABEZADO Y BARRA DE NAVEGACIÓN
+   ========================================================= */
+
+/* Encabezado principal que permanece visible al desplazarse */
+.site-header {
+    background: var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 5px 20px #0002;
+}
+
+/* Espaciado de la barra de navegación */
+.navbar {
+    padding: .8rem 0;
+}
+
+/* Tamaño del logotipo */
+.navbar-brand img {
+    width: 190px;
+    height: auto;
+}
+
+/* Estilos de los enlaces del menú */
+.navbar .nav-link {
+    color: #eee !important;
+    font-size: .95rem;
+    padding: .65rem .85rem !important;
+}
+
+/* Color de los enlaces al pasar el cursor o estar activos */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--gold) !important;
+}
+
+
+/* =========================================================
+   5. BOTONES PRINCIPALES
+   ========================================================= */
+
+/* Botón dorado principal */
+.btn-gold {
+    background: var(--gold);
+    color: #171717;
+    border: 1px solid var(--gold);
+    font-weight: 700;
+}
+
+/* Efecto del botón dorado al pasar el cursor */
+.btn-gold:hover {
+    background: #b5874e;
+    color: #111;
+    border-color: #b5874e;
+}
+
+/* Botón secundario con borde dorado */
+.btn-outline-gold {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* Efecto del botón secundario */
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+
+/* =========================================================
+   6. CONTENIDO PRINCIPAL
+   ========================================================= */
+
+/* Altura mínima del contenido de las páginas */
+.page-main {
+    min-height: 70vh;
+}
+
+
+/* =========================================================
+   7. SECCIÓN PRINCIPAL DE BIENVENIDA - HERO
+   ========================================================= */
+
+/* Imagen de fondo con degradado oscuro */
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 12, 12, .92),
+            rgba(12, 12, 12, .55)
+        ),
+        url('../images/hero-barber.jpg') center / cover;
+
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+/* Contenedor del texto de bienvenida */
+.hero-content {
+    max-width: 680px;
+    padding: 5rem 0;
+}
+
+/* Texto pequeño que identifica cada sección */
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    color: var(--gold);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* Título principal de la página de inicio */
+.hero h1 {
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.03;
+}
+
+/* Descripción de la sección principal */
+.hero p {
+    color: #e0ddd8;
+    font-size: 1.1rem;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   8. SECCIONES Y TÍTULOS GENERALES
+   ========================================================= */
+
+/* Espaciado vertical de las secciones */
+.section-space {
+    padding: 4.5rem 0;
+}
+
+/* Títulos de las diferentes secciones */
+.section-title {
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -.03em;
+}
+
+/* Texto descriptivo debajo de los títulos */
+.section-subtitle {
+    color: #777;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* =========================================================
+   9. TARJETAS GENERALES
+   ========================================================= */
+
+/* Estilos compartidos de las tarjetas y paneles */
+.feature-card,
+.service-card,
+.style-card,
+.product-card,
+.form-panel {
+    background: #fff;
+    border: 1px solid #ece8e1;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px #16161608;
+    transition: transform .2s, box-shadow .2s;
+}
+
+/* Efecto de movimiento y sombra al pasar el cursor */
+.feature-card:hover,
+.service-card:hover,
+.style-card:hover,
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px #16161612;
+}
+
+
+/* =========================================================
+   10. ICONOS DE LAS TARJETAS
+   ========================================================= */
+
+/* Contenedor de los iconos de funcionalidades */
+.feature-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #f5ead9;
+    color: #8b6234;
+    font-size: 1.45rem;
+}
+
+
+/* =========================================================
+   11. TARJETAS DE SERVICIOS
+   ========================================================= */
+
+/* Espaciado interno de las tarjetas de servicios */
+.service-card {
+    padding: 1.6rem;
+    height: 100%;
+}
+
+/* Precio de los servicios */
+.service-price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #8a6237;
+}
+
+
+/* =========================================================
+   12. SECCIONES CON FONDO OSCURO
+   ========================================================= */
+
+/* Banda oscura utilizada para destacar contenido */
+.dark-band {
+    background: var(--ink);
+    color: white;
+}
+
+/* Color de los textos dentro de la banda oscura */
+.dark-band p {
+    color: #c8c4be;
+}
+
+
+/* =========================================================
+   13. IMÁGENES DEL CATÁLOGO DE ESTILOS
+   ========================================================= */
+
+/* Tamaño y comportamiento de las imágenes de cortes */
+.style-img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #ddd;
+}
+
+
+/* =========================================================
+   14. IMÁGENES DE PRODUCTOS
+   ========================================================= */
+
+/* Tamaño y ajuste de las fotografías de productos */
+.product-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #f0ece6;
+}
+
+
+/* Espaciado interno de las tarjetas de estilos y productos */
+.style-card .card-body,
+.product-card .card-body {
+    padding: 1.2rem;
+}
+
+
+/* =========================================================
+   15. ETIQUETAS INFORMATIVAS
+   ========================================================= */
+
+/* Etiquetas con fondo suave y texto marrón */
+.badge-soft {
+    background: #f5ead9;
+    color: #7b552c;
+}
+
+
+/* =========================================================
+   16. ENCABEZADOS DE PÁGINAS SECUNDARIAS
+   ========================================================= */
+
+/* Sección de encabezado para páginas internas */
+.page-heading {
+    background: var(--ink);
+    color: white;
+    padding: 3.5rem 0;
+}
+
+/* Título de las páginas internas */
+.page-heading h1 {
+    font-weight: 800;
+}
+
+/* Descripción de las páginas internas */
+.page-heading p {
+    color: #d0ccc5;
+    max-width: 650px;
+}
+
+
+/* =========================================================
+   17. FILTROS DEL CATÁLOGO
+   ========================================================= */
+
+/* Bordes redondeados de los botones de filtro */
+.filter-chip {
+    border-radius: 99px;
+}
+
+/* Apariencia del filtro seleccionado */
+.filter-chip.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #171717;
+}
+
+
+/* =========================================================
+   18. CAMPOS DE FORMULARIOS
+   ========================================================= */
+
+/* Espaciado y bordes de los campos de entrada */
+.form-control,
+.form-select {
+    padding: .78rem .9rem;
+    border-color: #ddd8d0;
+}
+
+/* Efecto visual cuando el usuario selecciona un campo */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 .2rem #c69b6230;
+}
+
+/* Panel general que contiene formularios */
+.form-panel {
+    padding: clamp(1.3rem, 4vw, 2.4rem);
+}
+
+
+/* =========================================================
+   19. CONTENEDOR DE AUTENTICACIÓN
+   ========================================================= */
+
+/* Fondo general de las interfaces de autenticación */
+.auth-wrap {
+    background: linear-gradient(
+        130deg,
+        #1a1a1a,
+        #39332c
+    );
+
+    padding: 4rem 1rem;
+}
+
+/* Tarjeta del formulario de autenticación */
+.auth-card {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    box-shadow: 0 20px 50px #0003;
+}
+
+/* Logotipo de las páginas de autenticación */
+.auth-logo {
+    width: 185px;
+    display: block;
+    margin: 0 auto 1.4rem;
+}
+
+
+/* =========================================================
+   20. MENSAJES INFORMATIVOS
+   ========================================================= */
+
+/* Franja informativa destacada */
+.info-strip {
+    background: #f2e7d7;
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   21. PIE DE PÁGINA
+   ========================================================= */
+
+/* Fondo y espaciado del footer */
+.site-footer {
+    background: #111;
+    color: #ddd;
+    padding: 3rem 0 1.2rem;
+}
+
+/* Enlaces del pie de página */
+.site-footer a {
+    color: #d7d0c5;
+}
+
+/* Efecto de los enlaces del footer */
+.site-footer a:hover {
+    color: var(--gold);
+}
+
+/* Sección inferior de derechos reservados */
+.footer-bottom {
+    border-top: 1px solid #ffffff1c;
+    padding-top: 1rem;
+    margin-top: 2rem;
+    color: #96918a;
+    font-size: .85rem;
+}
+
+
+/* =========================================================
+   22. CONTADOR DEL CARRITO
+   ========================================================= */
+
+/* Indicador circular de cantidad de productos */
+.cart-count {
+    display: inline-grid;
+    place-items: center;
+    background: var(--gold);
+    color: #111;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: .75rem;
+    margin-left: .2rem;
+}
+
+
+/* =========================================================
+   23. ESTADOS Y MENSAJES DEL SISTEMA
+   ========================================================= */
+
+/* Mensaje mostrado cuando no existen registros */
+.empty-state {
+    padding: 3rem;
+    text-align: center;
+    color: #777;
+}
+
+/* Notificaciones flotantes del sistema */
+.toast-message {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2000;
+    max-width: 360px;
+}
+
+/* Texto secundario de tamaño pequeño */
+.small-muted {
+    font-size: .88rem;
+    color: #777;
+}
+
+
+/* =========================================================
+   24. TABLAS DE INFORMACIÓN
+   ========================================================= */
+
+/* Encabezados de las tablas */
+.table thead th {
+    background: #f4eee5;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   25. DISEÑO RESPONSIVE GENERAL
+   ========================================================= */
+
+/* Adaptaciones para pantallas de hasta 767 píxeles */
+@media (max-width: 767px) {
+
+    /* Reduce la altura de la sección principal */
+    .hero {
+        min-height: 480px;
+    }
+
+    /* Ajusta el espacio del contenido principal */
+    .hero-content {
+        padding: 3.8rem 0;
+    }
+
+    /* Reduce el espaciado de las secciones */
+    .section-space {
+        padding: 3.2rem 0;
+    }
+
+    /* Reduce el tamaño del logotipo */
+    .navbar-brand img {
+        width: 160px;
+    }
+
+}
+
+
+/* =========================================================
+   26. INTERFACES DE SEGURIDAD AMPLIADAS
+   LOGIN, REGISTRO Y RECUPERACIÓN DE CONTRASEÑA
+   ========================================================= */
+
+/* Fondo decorativo de las interfaces de autenticación */
+.auth-wrap {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #51483b 0,
+            transparent 35%
+        ),
+        linear-gradient(
+            130deg,
+            #171717,
+            #342d25
+        );
+
+    padding: 3.2rem 1rem;
+}
+
+/* Contenedor dividido de autenticación */
+.auth-split {
+    max-width: 1120px;
+    margin: auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px #0005;
+}
+
+/* Panel izquierdo de las interfaces de autenticación */
+.auth-card-left {
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   27. SECCIÓN VISUAL DE AUTENTICACIÓN
+   ========================================================= */
+
+/* Imagen de fondo de la sección visual */
+.auth-visual {
+    min-height: 680px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #15151550,
+            #111d
+        ),
+        url('../images/barberia-interior.jpg') center / cover;
+
+    display: flex;
+    align-items: flex-end;
+    color: white;
+}
+
+/* Contenedor del texto sobre la imagen */
+.auth-visual-overlay {
+    padding: clamp(2rem, 5vw, 4rem);
+    width: 100%;
+}
+
+/* Descripción de la sección visual */
+.auth-visual-overlay p {
+    color: #e3ded7;
+    max-width: 440px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   28. ETIQUETAS INFORMATIVAS VISUALES
+   ========================================================= */
+
+/* Contenedor de etiquetas */
+.visual-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 3rem;
+}
+
+/* Diseño individual de cada etiqueta */
+.visual-pills span {
+    border: 1px solid #ffffff50;
+    background: #1118;
+    padding: .65rem .9rem;
+    border-radius: 99px;
+    font-size: .82rem;
+}
+
+
+/* =========================================================
+   29. CONTENEDOR DEL REGISTRO DE USUARIOS
+   ========================================================= */
+
+/* Panel principal del formulario de registro */
+.register-shell {
+    max-width: 1040px;
+    margin: auto;
+    background: #fff;
+    border-radius: 22px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: 0 25px 70px #0005;
+}
+
+/* Encabezado del formulario de registro */
+.register-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Icono identificador del registro */
+.register-symbol {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: #f5ead9;
+    color: #8b6234;
+    font-size: 2rem;
+}
+
+/* Grupos de campos del formulario */
+.register-group {
+    background: #fbfaf8;
+    border: 1px solid #eee8df;
+    border-radius: 15px;
+    padding: 1.35rem;
+}
+
+
+/* =========================================================
+   30. ELEMENTOS VISUALES DE RECUPERACIÓN
+   DE CONTRASEÑA
+   ========================================================= */
+
+/* Contenedor de la sección ilustrativa */
+.recovery-art {
+    color: white;
+    padding: 2rem 1rem;
+}
+
+/* Texto descriptivo de recuperación */
+.recovery-art p {
+    color: #d4cfc7;
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+/* Icono principal de recuperación */
+.recovery-icon {
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    background: #c69b62;
+    color: #171717;
+    border-radius: 24px;
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+}
+
+/* Lista de pasos para recuperar la contraseña */
+.recovery-steps {
+    display: grid;
+    gap: .8rem;
+    margin-top: 2rem;
+}
+
+/* Diseño individual de cada paso */
+.recovery-steps span {
+    border-left: 2px solid var(--gold);
+    padding: .55rem 1rem;
+    background: #ffffff0c;
+    color: #eee;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Permite que la tarjeta de recuperación
+   utilice el ancho disponible */
+.recovery-card {
+    max-width: none;
+}
+
+/* Texto de los requisitos de contraseña */
+.password-requirement {
+    font-size: .85rem;
+    color: #777;
+}
+
+
+/* =========================================================
+   31. VENTANA MODAL DEL CATÁLOGO
+   ========================================================= */
+
+/* Contenedor visual del modal de detalles */
+.catalog-detail-modal .modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Encabezado oscuro de la ventana modal */
+.catalog-detail-modal .modal-header {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* Cambia el color del botón de cerrar */
+.catalog-detail-modal .btn-close {
+    filter: invert(1);
+}
+
+
+/* =========================================================
+   32. DISEÑO RESPONSIVE DE AUTENTICACIÓN
+   ========================================================= */
+
+/* Adaptaciones para pantallas de hasta 991 píxeles */
+@media (max-width: 991px) {
+
+    /* Reduce la altura de la imagen de autenticación */
+    .auth-visual {
+        min-height: 400px;
+    }
+
+    /* Ajusta el espaciado del contenido visual */
+    .auth-visual-overlay {
+        padding: 2rem;
+    }
+
+    /* Reduce el margen superior de las etiquetas */
+    .visual-pills {
+        margin-top: 1.5rem;
+    }
+
+}
+
+
+/* Adaptaciones para pantallas de hasta 575 píxeles */
+@media (max-width: 575px) {
+
+    /* Alinea el encabezado del registro */
+    .register-heading {
+        align-items: flex-start;
+    }
+
+    /* Reduce el tamaño del símbolo de registro */
+    .register-symbol {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+        border-radius: 16px;
+        font-size: 1.6rem;
+    }
+
+    /* Reduce los espacios de autenticación */
+    .auth-wrap {
+        padding: 2rem .7rem;
+    }
+
+}
+
+
+/* =========================================================
+   33. IDENTIDAD VISUAL RENOVADA
+   NEGRO CARBÓN, DORADO Y FOTOGRAFÍA
+   ========================================================= */
+
+/* Actualización de los colores principales del proyecto */
+:root {
+    --ink: #071013;
+    --ink-soft: #111b1e;
+    --gold: #e0b36c;
+    --gold-light: #f2d6a2;
+    --cream: #f7f1e8;
+}
+
+/* Actualización del fondo general */
+body {
+    background: #f7f5f0;
+}
+
+
+/* =========================================================
+   34. ACTUALIZACIÓN VISUAL DE LA PÁGINA DE INICIO
+   ========================================================= */
+
+/* Nueva apariencia de la sección principal */
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 10, 12, .92) 0%,
+            rgba(4, 10, 12, .68) 48%,
+            rgba(4, 10, 12, .16) 100%
+        ),
+        url('../images/hero-barber.jpg') center 42% / cover;
+
+    min-height: 620px;
+}
+
+/* Sombra del título para mejorar su visibilidad */
+.hero h1 {
+    max-width: 700px;
+    text-shadow: 0 3px 20px #0007;
+}
+
+/* Ajuste del espacio del contenido principal */
+.hero-content {
+    padding: 5.5rem 0;
+}
+
+
+/* =========================================================
+   35. ACTUALIZACIÓN DEL ENCABEZADO
+   ========================================================= */
+
+/* Nueva apariencia del encabezado principal */
+.site-header {
+    background: #071013;
+    border-bottom: 1px solid #dcb16d35;
+}
+
+
+/* =========================================================
+   36. ACTUALIZACIÓN DE TARJETAS Y PÁGINAS INTERNAS
+   ========================================================= */
+
+/* Ajuste de las esquinas de las tarjetas */
+.feature-card {
+    border-radius: 16px;
+}
+
+/* Nueva imagen y fondo de los encabezados internos */
+.page-heading {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 10, 12, .95),
+            rgba(4, 10, 12, .55)
+        ),
+        url('../images/fade-bajo.jpg') center 35% / cover;
+
+    padding: 4.3rem 0;
+}
+
+
+/* =========================================================
+   37. ACTUALIZACIÓN DEL FONDO DE AUTENTICACIÓN
+   ========================================================= */
+
+/* Fondo fotográfico de las interfaces de acceso */
+.auth-wrap {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 10, 12, .92),
+            rgba(5, 10, 12, .65)
+        ),
+        url('../images/barberia-interior.jpg') center / cover;
+}
+
+
+/* =========================================================
+   38. ACTUALIZACIÓN DEL PIE DE PÁGINA
+   ========================================================= */
+
+/* Fondo negro para el footer */
+.site-footer {
+    background: #050a0c;
+}
+
+
+/* =========================================================
+   39. ACTUALIZACIÓN DEL BOTÓN DORADO
+   ========================================================= */
+
+/* Aplica el color dorado actualizado */
+.btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+
+/* =========================================================
+   40. AJUSTES RESPONSIVE DE LA IDENTIDAD VISUAL
+   ========================================================= */
+
+/* Adaptaciones para pantallas de hasta 767 píxeles */
+@media (max-width: 767px) {
+
+    /* Ajusta la altura de la sección principal */
+    .hero {
+        min-height: 500px;
+    }
+
+    /* Ajusta el espacio del contenido */
+    .hero-content {
+        padding: 4rem 0;
+    }
+
+}
+
+
+/* =========================================================
+   41. CONTROL DE ANIMACIONES Y TRANSICIONES
+   ========================================================= */
+
+/* Evita animaciones y transiciones en los textos
+   del contenido principal */
+.page-main h1,
+.page-main h2,
+.page-main h3,
+.page-main p,
+.page-main .eyebrow {
+    animation: none !important;
+    transition: none !important;
+}

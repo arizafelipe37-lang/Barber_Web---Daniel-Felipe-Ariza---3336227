@@ -1,0 +1,335 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+
+    <!-- Configuración básica del documento -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Título de la página -->
+    <title>Productos | Barber Web</title>
+
+    <!-- Bootstrap: estilos y diseño adaptable -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons: biblioteca de iconos -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos principales del proyecto -->
+    <link href="../../assets/css/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         ENCABEZADO
+         Aquí se carga dinámicamente el menú de navegación.
+    =================================================== -->
+
+    <div id="header-container"></div>
+
+
+    <!-- ==================================================
+         CONTENIDO PRINCIPAL
+         Contiene el catálogo de productos y el carrito.
+    =================================================== -->
+
+    <main class="page-main">
+
+
+        <!-- ==============================================
+             ENCABEZADO DE LA PÁGINA
+             Presenta el título y el acceso al carrito.
+        =============================================== -->
+
+        <section class="page-heading">
+
+            <div class="container d-flex flex-wrap align-items-end justify-content-between gap-3">
+
+                <div>
+
+                    <!-- Texto introductorio -->
+                    <span class="eyebrow">
+                        Cuida tu estilo
+                    </span>
+
+                    <!-- Título principal -->
+                    <h1 class="display-5 mt-2">
+                        Productos e insumos
+                    </h1>
+
+                    <!-- Descripción del catálogo -->
+                    <p class="mb-0">
+                        Consulta algunos productos de referencia para el
+                        cuidado personal y el trabajo de barbería.
+                    </p>
+
+                </div>
+
+
+                <!-- Botón para abrir el carrito -->
+                <button
+                    class="btn btn-outline-gold rounded-pill"
+                    id="show-cart"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#cartModal"
+                    aria-label="Ver carrito de compras"
+                >
+
+                    <i class="bi bi-bag me-2"></i>
+
+                    Ver carrito
+
+                    <!-- Contador de productos del carrito -->
+                    <span
+                        data-cart-count
+                        class="cart-count"
+                        aria-live="polite"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             CATÁLOGO DE PRODUCTOS
+             Incluye buscador, filtros y tarjetas dinámicas.
+        =============================================== -->
+
+        <section class="section-space">
+
+            <div class="container">
+
+
+                <!-- ======================================
+                     BUSCADOR Y FILTROS
+                     Permite encontrar productos por nombre
+                     y seleccionar una categoría.
+                ======================================= -->
+
+                <div class="row g-3 align-items-center mb-4">
+
+
+                    <!-- Campo de búsqueda -->
+                    <div class="col-md-5">
+
+                        <label
+                            class="form-label fw-bold"
+                            for="product-search"
+                        >
+                            Buscar producto
+                        </label>
+
+                        <input
+                            id="product-search"
+                            class="form-control"
+                            type="search"
+                            placeholder="Gel, cera, shampoo..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- Botones de categorías -->
+                    <div class="col-md-7">
+
+                        <div
+                            class="d-flex flex-wrap gap-2 pt-md-4"
+                            id="product-filters"
+                            role="group"
+                            aria-label="Filtrar productos por categoría"
+                        >
+
+                            <!-- Mostrar todos los productos -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark filter-chip active"
+                                data-category="Todos"
+                                aria-pressed="true"
+                            >
+                                Todos
+                            </button>
+
+                            <!-- Categoría de estilizado -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Estilizado"
+                                aria-pressed="false"
+                            >
+                                Estilizado
+                            </button>
+
+                            <!-- Categoría de insumos -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Insumos"
+                                aria-pressed="false"
+                            >
+                                Insumos
+                            </button>
+
+                            <!-- Categoría de cuidado capilar -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark filter-chip"
+                                data-category="Cuidado capilar"
+                                aria-pressed="false"
+                            >
+                                Cuidado capilar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ======================================
+                     CONTENEDOR DE PRODUCTOS
+                     JavaScript genera aquí las tarjetas
+                     de los productos disponibles.
+                ======================================= -->
+
+                <div
+                    id="products-grid"
+                    class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- Aviso sobre el funcionamiento del catálogo -->
+                <p class="small-muted mt-4">
+                    Los productos y sus existencias se consultan directamente en Barber Web. Los pedidos quedan registrados para coordinar el pago con la barbería.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================================
+         MODAL DEL CARRITO
+         Muestra los productos agregados por el cliente.
+    =================================================== -->
+
+    <div
+        class="modal fade"
+        id="cartModal"
+        tabindex="-1"
+        aria-labelledby="cartModalLabel"
+        aria-hidden="true"
+    >
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+
+                <!-- Encabezado del modal -->
+                <div class="modal-header">
+
+                    <h2
+                        class="modal-title fs-5 fw-bold"
+                        id="cartModalLabel"
+                    >
+                        Carrito de compras
+                    </h2>
+
+                    <!-- Botón para cerrar el modal -->
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+
+                </div>
+
+
+                <!-- ======================================
+                     CONTENIDO DEL CARRITO
+                     JavaScript inserta aquí los productos
+                     seleccionados o el mensaje de carrito vacío.
+                ======================================= -->
+
+                <div
+                    class="modal-body"
+                    id="cart-content"
+                    aria-live="polite"
+                >
+                    Tu carrito está vacío.
+                </div>
+
+
+                <!-- Pie del modal -->
+                <div class="modal-footer">
+
+                    <!-- Botón para cerrar y continuar explorando -->
+                    <button
+                        type="button"
+                        class="btn btn-outline-dark"
+                        data-bs-dismiss="modal"
+                    >
+                        Seguir explorando
+                    </button>
+
+                    <button type="button" class="btn btn-gold" id="checkout-button">
+                        Confirmar pedido
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         PIE DE PÁGINA
+         Aquí se carga dinámicamente el footer del proyecto.
+    =================================================== -->
+
+    <div id="footer-container"></div>
+
+
+    <!-- ==================================================
+         ARCHIVOS JAVASCRIPT
+         Se cargan las librerías y funcionalidades
+         necesarias para el catálogo y el carrito.
+    =================================================== -->
+
+    <!-- Bootstrap: funcionalidades del modal y componentes -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript general de Barber Web -->
+    <script src="../../assets/js/main.js"></script>
+
+    <!-- JavaScript del catálogo y carrito de productos -->
+    <script src="../../assets/js/productos.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+
+/* =====================================================
+   ESTILOS EXCLUSIVOS DE INICIO DE SESIÓN - BARBER WEB
+   ===================================================== */
+
+
+/* Fondo general de la página de inicio de sesión */
+.login-page {
+    background: #111719;
+}
+
+
+/* =====================================================
+   SECCIÓN VISUAL DEL INICIO DE SESIÓN
+   ===================================================== */
+
+/* Imagen de fondo con degradado oscuro */
+.login-visual {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(7, 12, 14, .9),
+            rgba(7, 12, 14, .12)
+        ),
+        url('../images/herramientas.jpg') center / cover;
+
+    min-height: 620px;
+
+    /* Organiza el contenido en una columna */
+    display: flex;
+
+    /* Ubica el contenido en la parte inferior */
+    align-items: flex-end;
+
+    /* Establece el color blanco para los textos */
+    color: #fff;
+}
+
+
+/* Espaciado interno del contenido visual */
+.login-visual .visual-copy {
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+
+/* Título principal de la sección visual */
+.login-visual h1 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 850;
+}
+
+
+/* Descripción de la sección visual */
+.login-visual p {
+    max-width: 460px;
+    color: #e6e1d9;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   SECCIÓN DEL FORMULARIO DE INICIO DE SESIÓN
+   ===================================================== */
+
+/* Contenedor lateral del formulario */
+.login-form-side {
+    background: #f8f5ef;
+
+    /* Centra verticalmente el contenido */
+    display: flex;
+    align-items: center;
+
+    /* Espaciado adaptable según el tamaño de pantalla */
+    padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+
+/* Tarjeta que contiene el formulario de autenticación */
+.login-form-side .auth-card {
+    width: 100%;
+    max-width: 470px;
+}
+
+
+/* Oculta el logotipo dentro del formulario */
+.login-form-side .auth-logo {
+    display: none;
+}
+
+
+/* =====================================================
+   DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================== */
+
+/* Se aplican estos estilos cuando la pantalla
+   tiene un ancho máximo de 767 píxeles */
+@media (max-width: 767px) {
+
+    /* Reduce la altura de la sección visual */
+    .login-visual {
+        min-height: 300px;
+    }
+
+    /* Reduce el espacio interno del formulario */
+    .login-form-side {
+        padding: 1.2rem;
+    }
+
+}

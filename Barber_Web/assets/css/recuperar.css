@@ -1,0 +1,111 @@
+
+/* =====================================================
+   ESTILOS EXCLUSIVOS DE RECUPERACIÓN DE CONTRASEÑA
+   BARBER WEB
+   ===================================================== */
+
+
+/* =====================================================
+   SECCIÓN VISUAL DE RECUPERACIÓN DE CONTRASEÑA
+   ===================================================== */
+
+/* Imagen de fondo con degradado oscuro */
+.recovery-visual {
+    min-height: 650px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 10, 12, .88),
+            rgba(5, 10, 12, .22)
+        ),
+        url('../images/herramientas.jpg') center / cover;
+
+    /* Distribución de los elementos */
+    display: flex;
+
+    /* Centra verticalmente el contenido */
+    align-items: center;
+
+    /* Establece el color blanco para los textos */
+    color: #fff;
+}
+
+
+/* Espaciado interno del contenido visual */
+.recovery-visual .visual-copy {
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+
+/* Título principal de la sección */
+.recovery-visual h1 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 850;
+}
+
+
+/* Texto descriptivo de la sección visual */
+.recovery-visual p {
+    color: #e8e3dc;
+    max-width: 470px;
+    line-height: 1.75;
+}
+
+
+/* =====================================================
+   SECCIÓN DEL FORMULARIO DE RECUPERACIÓN
+   ===================================================== */
+
+/* Contenedor lateral del formulario */
+.recovery-form-side {
+    background: #f8f5ef;
+
+    /* Organiza los elementos mediante Flexbox */
+    display: flex;
+
+    /* Centra verticalmente el contenido */
+    align-items: center;
+
+    /* Espaciado adaptable según el tamaño de pantalla */
+    padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+
+/* Panel que contiene el formulario */
+.recovery-form-side .form-panel {
+    width: 100%;
+    max-width: 480px;
+
+    /* Centra horizontalmente el panel */
+    margin: auto;
+}
+
+
+/* Botón de recuperación de contraseña */
+.recovery-form-side .btn-gold {
+    width: 100%;
+    padding: .85rem;
+    border-radius: 999px;
+}
+
+
+/* =====================================================
+   DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================== */
+
+/* Se aplican estos estilos cuando la pantalla
+   tiene un ancho máximo de 767 píxeles */
+@media (max-width: 767px) {
+
+    /* Reduce la altura de la sección visual */
+    .recovery-visual {
+        min-height: 320px;
+    }
+
+    /* Reduce el espacio interno del formulario */
+    .recovery-form-side {
+        padding: 1.2rem;
+    }
+
+}
